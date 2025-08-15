@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Hand Feedback Game</title>
+<link href="style.css" rel="stylesheet"/>
+<!-- MediaPipe Hands + helpers (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+</head>
+<body>
+<header>
+<h1><img alt="Amplithink Lab" src="https://via.placeholder.com/40x40.png?text=A" style="vertical-align: middle; margin-right: 8px; width:40px; height:40px; border-radius:4px;"/>Hand Feedback Game</h1>
+<div class="controls">
+<label for="difficulty">Dificultad:</label>
+<select id="difficulty">
+<option value="easy">Fácil</option>
+<option selected="" value="medium">Media</option>
+<option value="hard">Difícil</option>
+</select>
+<button id="startBtn">Iniciar</button>
+<button id="resetBtn">Reiniciar</button>
+<button id="exportBtn">Exportar datos</button>
+</div>
+</header>
+<main>
+<!-- Video oculto: solo fuente para MediaPipe -->
+<video id="inputVideo" playsinline=""></video>
+<!-- Canvas del juego -->
+<canvas id="gameCanvas"></canvas>
+<!-- Panel de métricas -->
+<section class="metrics">
+<div><strong>Tiempo:</strong> <span id="time">0.0 s</span></div>
+<div><strong>Puntaje:</strong> <span id="score">0</span></div>
+<div><strong>Precisión:</strong> <span id="accuracy">—</span></div>
+<div><strong>Intentos:</strong> <span id="attempts">0</span></div>
+</section>
+</main>
+<footer>
+<small><strong>Disclaimer:</strong> Esta herramienta es un prototipo de uso académico y educativo, orientado a la retroalimentación visual en ejercicios motores. No constituye un dispositivo médico y no debe emplearse para diagnóstico, tratamiento o seguimiento clínico sin supervisión profesional.</small>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
